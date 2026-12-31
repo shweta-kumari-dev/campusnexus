@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-mist-100 dark:border-ink-600;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper-100 text-ink-900 dark:bg-ink-900 dark:text-paper-100 font-sans antialiased;
+    font-feature-settings: "ss01" on, "ss02" on;
+  }
+
+  ::selection {
+    @apply bg-indigo-300/40;
+  }
+
+  /* Visible keyboard focus */
+  :focus-visible {
+    outline: 2px solid #5b5fef;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-mist-200 dark:bg-ink-600 rounded-full;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply px-6 sm:px-8 lg:px-12;
+  }
+
+  .section {
+    @apply relative py-24 sm:py-32;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-indigo-500 dark:text-indigo-300;
+  }
+
+  .glass-panel {
+    @apply bg-white/70 dark:bg-white/[0.04] backdrop-blur-xl border border-mist-100/80 dark:border-white/[0.08];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-glow transition-all duration-300 hover:bg-indigo-600 hover:shadow-glow-lg active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-900/10 dark:border-white/15 bg-white/60 dark:bg-white/5 px-6 py-3 text-sm font-semibold text-ink-900 dark:text-paper-100 backdrop-blur-md transition-all duration-300 hover:border-indigo-400/50 hover:bg-white dark:hover:bg-white/10 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-ink-900 dark:text-paper-100 transition-colors hover:text-indigo-500 dark:hover:text-indigo-300;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
